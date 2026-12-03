@@ -260,20 +260,14 @@ h1 {
 
 </main>
 
-<!-- META PIXEL BUTTON EVENTS -->
+<!-- META BUTTON EVENTS -->
 <script>
 (function () {
-
   const pixelID = '1687967942870719';
 
-  const button = document.getElementById('joinTelegram');
-
-  if (!button) return;
-
-  button.addEventListener('click', function () {
-
+  function sendTelegramEvents() {
     if (typeof window.fbq !== 'function') {
-      console.error('Meta Pixel not loaded');
+      console.log('Meta Pixel not loaded');
       return;
     }
 
@@ -286,12 +280,15 @@ h1 {
       pixelID,
       'JoinTelegramClick'
     );
+  }
 
-  });
+  const button = document.getElementById('joinTelegram');
 
+  if (button) {
+    button.addEventListener('click', sendTelegramEvents);
+  }
 })();
 </script>
-
 </body>
 </html>
 ```
