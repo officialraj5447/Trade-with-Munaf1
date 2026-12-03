@@ -8,7 +8,7 @@
 <title>TRADE WITH MUNAAF | Official Telegram</title>
 <meta name="description" content="Trade With Munaaf - Market Insights & Analysis">
 
-<!-- META PIXEL -->
+<!-- META PIXEL CODE -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -260,35 +260,35 @@ h1 {
 
 </main>
 
-<!-- META BUTTON EVENTS -->
+<!-- META PIXEL BUTTON TRACKING -->
 <script>
-(function () {
-  const pixelID = '1687967942870719';
+(function() {
 
-  function sendTelegramEvents() {
+  var button = document.getElementById('joinTelegram');
+
+  if (!button) return;
+
+  button.addEventListener('click', function() {
+
     if (typeof window.fbq !== 'function') {
-      console.log('Meta Pixel not loaded');
+      console.error('Meta Pixel not loaded');
       return;
     }
 
-    window.fbq('trackSingle', pixelID, 'Lead');
+    // Standard Event: Subscribe
+    window.fbq('track', 'Subscribe');
 
-    window.fbq('trackSingle', pixelID, 'Subscribe');
+    // Standard Event: Lead
+    window.fbq('track', 'Lead');
 
-    window.fbq(
-      'trackSingleCustom',
-      pixelID,
-      'JoinTelegramClick'
-    );
-  }
+    // Custom Event: Telegram Button Click
+    window.fbq('trackCustom', 'JoinTelegramClick');
 
-  const button = document.getElementById('joinTelegram');
+  });
 
-  if (button) {
-    button.addEventListener('click', sendTelegramEvents);
-  }
 })();
 </script>
+
 </body>
 </html>
 ```
