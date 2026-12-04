@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,7 @@
 <title>TRADE WITH MUNAAF | Official Community</title>
 <meta name="description" content="Trade With Munaaf - Learning and Educational Community">
 
-<!-- META PIXEL: ONLY PAGEVIEW -->
+<!-- META PIXEL -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -26,6 +27,8 @@ s.parentNode.insertBefore(t,s)
 'https://connect.facebook.net/en_US/fbevents.js');
 
 fbq('init','1621349519744815');
+
+// ONLY PAGEVIEW ON PAGE LOAD
 fbq('track','PageView');
 </script>
 
@@ -321,6 +324,29 @@ h1 {
   </footer>
 
 </main>
+
+<!-- SUBSCRIBE ONLY ON TELEGRAM BUTTON CLICK -->
+<script>
+(function() {
+
+  const telegramButton = document.getElementById('joinTelegram');
+
+  let subscribeSent = false;
+
+  telegramButton.addEventListener('click', function() {
+
+    if (subscribeSent) return;
+
+    subscribeSent = true;
+
+    if (typeof fbq === 'function') {
+      fbq('track', 'Subscribe');
+    }
+
+  });
+
+})();
+</script>
 
 </body>
 </html>
